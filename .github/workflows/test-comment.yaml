@@ -1,0 +1,17 @@
+name: Test Comment Trigger
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    if: contains(github.event.comment.body, 'test')
+    steps:
+      - name: Debug comment trigger
+        run: |
+          echo "Comment trigger worked!"
+          echo "Event: ${{ github.event_name }}"
+          echo "Comment body: ${{ github.event.comment.body }}"
+          echo "Is PR: ${{ !!github.event.issue.pull_request }}"
